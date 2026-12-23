@@ -270,6 +270,39 @@ document.addEventListener("DOMContentLoaded", () => {
                 </ul>
             `,
             github: "https://github.com/aksharsakhi"
+        },
+        "mindvex": {
+            title: "MindVex AI — Code Nexus",
+            meta: "2026 • React • TypeScript • AST Parsing • Force-Directed Graph • SVG • Groq / LLM • MCP Client",
+            content: `
+                <h4>Overview</h4>
+                <p>AI-assisted code intelligence environment designed to analyze software repositories and visualize their internal architecture and component dependencies.</p>
+                <h4>Architecture &amp; Engineering</h4>
+                <ul>
+                    <li>• <strong>Offline Static Analysis:</strong> AST parsing (<code>unifiedParser.ts</code>) extracting file nodes, imports, dependency injection, implementations, and function calls.</li>
+                    <li>• <strong>Dual Visualization Engines:</strong> Interactive React force-directed knowledge graph (2D/3D) paired with deterministic SVG layered architecture views (Controllers, Services, Repositories, Models, Utils).</li>
+                    <li>• <strong>Extensible AI Layer:</strong> Provider integration (<code>aiClient.ts</code>, Groq / LLM APIs, <code>mcpClient.ts</code>) with structured JSON output and automatic AST-based fallback.</li>
+                </ul>
+            `,
+            github: "https://mindvex-editor.pages.dev/"
+        },
+        "fpdaf": {
+            title: "FPDAF — Privacy-Preserving Early Sepsis Forecasting",
+            meta: "2026 • Python • PyTorch • 2-Layer LSTM • Temporal Attention • FedAvg / FedProx / Ditto • CUSUM",
+            content: `
+                <h4>Overview</h4>
+                <p>Final year research project proposing the Federated Personalized Drift-Aware Attention Framework (FPDAF-v2) for early ICU sepsis prediction without centralizing raw patient EHRs.</p>
+                <h4>Model Architecture &amp; Algorithms</h4>
+                <ul>
+                    <li>• <strong>Dataset &amp; Preprocessing:</strong> PhysioNet 2019 ICU Sepsis Challenge (40,327 stays) transformed into 24-hour sliding-window matrices with dynamic class-balance weighting.</li>
+                    <li>• <strong>Backbone:</strong> 2-layer LSTM with Query-Key Softmax temporal attention.</li>
+                    <li>• <strong>Federated Learning:</strong> Three-node non-IID simulation using FedAvg, FedProx (&mu; = 0.01), and Ditto bi-level personalization (&lambda; = 0.1) with a frozen LSTM backbone and trainable personalized head.</li>
+                    <li>• <strong>Drift Detection:</strong> CUSUM monitoring (threshold h = 3.0) on validation-loss residuals; evaluated via ROC curves, confusion matrices, AUROC, and loss curves.</li>
+                </ul>
+                <h4>Research Outcome</h4>
+                <p>Accepted and presented at CSCT 2026, NIT Sikkim (Paper ID: 1072); forthcoming in <em>Springer SIST</em>.</p>
+            `,
+            github: "https://github.com/aksharsakhi"
         }
     };
 

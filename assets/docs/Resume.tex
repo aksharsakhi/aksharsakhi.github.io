@@ -1,10 +1,10 @@
 \documentclass[letterpaper,10pt]{article}
 
 \usepackage{latexsym}
-\usepackage[letterpaper, left=0.5in, right=0.5in, top=0.4in, bottom=0.4in]{geometry}
+\usepackage[letterpaper, left=0.4in, right=0.4in, top=0.28in, bottom=0.28in]{geometry}
 \usepackage{titlesec}
 \usepackage{enumitem}
-\setlist[itemize]{leftmargin=0.18in, itemsep=1.5pt, topsep=0pt, parsep=0pt, partopsep=0pt}
+\setlist[itemize]{leftmargin=0.16in, itemsep=0.5pt, topsep=1pt, parsep=0pt, partopsep=0pt}
 \usepackage[hidelinks]{hyperref}
 \usepackage{fancyhdr}
 \usepackage{xcolor}
@@ -23,8 +23,8 @@
 % ---------- SECTION STYLE ----------
 \titleformat{\section}
 {\large\scshape\raggedright}
-{}{0em}{}[\color{black}\titlerule \vspace{2pt}]
-\titlespacing*{\section}{0pt}{6pt}{3pt}
+{}{0em}{}[\color{black}\titlerule \vspace{1pt}]
+\titlespacing*{\section}{0pt}{3.5pt}{1.5pt}
 
 % ---------- CUSTOM COMMANDS ----------
 \newcommand{\resumeItem}[1]{
@@ -32,12 +32,24 @@
 }
 
 \newcommand{\resumeSubheading}[4]{
-\vspace{2pt}
-\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
-\textbf{#1} & \textit{#2} \\
+\vspace{0.5pt}
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+{\small\textbf{#1}} & {\small\textit{#2}} \\
 {\small #3} & {\small #4} \\
 \end{tabular*}
-\vspace{2pt}
+\vspace{-2pt}
+}
+
+\newcommand{\resumePaper}[4]{
+\vspace{0.5pt}
+\begin{tabular*}{\textwidth}{@{}p{0.88\textwidth}@{\extracolsep{\fill}}r@{}}
+{\small\raggedright\textbf{#1}} & {\small\textit{#2}} \\
+\end{tabular*}
+\vspace{-2pt}
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+{\small #3} & {\small #4} \\
+\end{tabular*}
+\vspace{-2pt}
 }
 
 % ---------- DOCUMENT ----------
@@ -45,15 +57,15 @@
 
 % ---------- HEADER ----------
 \begin{center}
-    {\Huge \scshape SHEELA AKSHAR SAKHI} \\[6pt]
-    Coimbatore, India $|$
+    {\LARGE \scshape SHEELA AKSHAR SAKHI} \\[3pt]
+    {\small Coimbatore, India $|$
     +91 8523066606 $|$
     \href{mailto:aksharsakhi@gmail.com}{aksharsakhi@gmail.com} $|$
     \href{https://aksharsakhi.github.io/}{Portfolio} $|$
-    \href{https://github.com/aksharsakhi}{GitHub}
+    \href{https://github.com/aksharsakhi}{GitHub}}
 \end{center}
 
-\vspace{-8pt}
+\vspace{-10pt}
 
 % ---------- SUMMARY ----------
 \section{Summary}
@@ -71,11 +83,11 @@ Results-driven Computer Science and Cybersecurity student with hands-on experien
 
 \resumeSubheading
 {Post Diploma in Cybersecurity}{Jun 2023 -- May 2024}
-{National Academy of Cyber Security}{India}
+{National Academy of Cyber Security}{}
 
 \resumeSubheading
 {Diploma in Cybersecurity}{Sep 2023 -- Feb 2024}
-{National Academy of Cyber Security, Coimbatore}{India}
+{National Academy of Cyber Security}{}
 
 \section{Internship Experience}
 
@@ -84,13 +96,15 @@ Results-driven Computer Science and Cybersecurity student with hands-on experien
 {Engineering Change Management (ECM) Intern}{India}
 \begin{itemize}
 
+\resumeItem{Developed and deployed \textbf{ECM Analytics}, an internal application for Engineering Change Management analytics and reporting.}
+
 \resumeItem{Automating engineering workflows and operational processes to improve efficiency, visibility, and reduce manual effort across teams.}
 
-\resumeItem{Developed internal AI assistants including \textbf{Astra}, \textbf{Rudra}, and \textbf{Sara} to support team members with information retrieval, workflow assistance, and productivity enhancement.}
+\resumeItem{Developed internal AI assistants (\textbf{Astra}, \textbf{Rudra}, \textbf{Sara}) supporting information retrieval, workflow assistance, and team productivity.}
 
-\resumeItem{Designed and developed a team performance monitoring application that provides real-time visibility into project progress, task completion, and operational metrics.}
+\resumeItem{Designed and developed a team performance monitoring app for real-time project progress, tasks, and operational metrics.}
 
-\resumeItem{Built an internal work allocation and tracking platform that helps team members identify pending activities, priorities, assignments, and workflow status.}
+\resumeItem{Built an internal work allocation and tracking platform to monitor pending activities, priorities, assignments, and workflow status.}
 
 \end{itemize}
 
@@ -99,13 +113,9 @@ Results-driven Computer Science and Cybersecurity student with hands-on experien
 
 \small{
 \textbf{Programming:} Python, Java, JavaScript, C++, HTML, CSS \\
-
 \textbf{Development:} Full Stack Development, REST APIs, Workflow Automation \\
-
 \textbf{Cybersecurity:} Network Security, Web Security, Threat Modeling \\
-
-\textbf{Tools:} Git, Linux, VS Code, Burp Suite, Google Analytics \\
-
+\textbf{Tools:} Git, Linux, VS Code, Burp Suite, Google Analytics
 }
 
 % ---------- PROJECTS ----------
@@ -115,31 +125,41 @@ Results-driven Computer Science and Cybersecurity student with hands-on experien
 {NutriScan -- Nutrition \& Fitness App}{2025}
 {Python, API Integration, HTML, CSS, JavaScript}{}
 \begin{itemize}
-
 \resumeItem{Developed an AI-powered nutrition analysis app using Open Food Facts API for ingredient and dietary analysis.}
-
 \resumeItem{Implemented personalized food recommendations based on health profiles and restrictions.}
-
 \end{itemize}
 
 \resumeSubheading
 {Edge-Based V2X Efficient Traffic Emergency Response Protocol}{2025}
 {Python, Edge Computing, Smart Mobility Concepts}{}
 \begin{itemize}
-
 \resumeItem{Built an edge-computing-enabled V2X system for emergency vehicle prioritization and automated green corridor creation.}
-
 \resumeItem{Implemented route prediction and real-time traffic workflow optimization.}
-
 \end{itemize}
 
 \resumeSubheading
-{PackTrack -- Gamified Habit Tracker}{2023}
-{JavaScript, Google Calendar API, Gamification}{}
+{FPDAF -- Privacy-Preserving Early Sepsis Forecasting (Final Year Project)}{2026}
+{Python, PyTorch, LSTM, Temporal Attention, Federated Learning, CUSUM Drift Detection}{}
 \begin{itemize}
+\resumeItem{Designed a federated learning framework (FedAvg, FedProx, Ditto) for multi-center ICU sepsis forecasting with data kept on-site.}
+\resumeItem{Implemented an LSTM with temporal attention and CUSUM drift detection on the PhysioNet 2019 dataset for cross-hospital shifts.}
+\end{itemize}
 
-\resumeItem{Designed a Pac-Man-inspired habit tracker with streaks, achievements, XP systems, and Google Calendar integration.}
+% ---------- RESEARCH ----------
+\section{Research \& Conference Presentations}
 
+\resumePaper
+{C-XAI: Benchmarking Explanation Stability, Cross-Explainer Discordance, and Clinical Utility in \mbox{Healthcare} AI}{Nov 2026}
+{5th Int. Conf. on Machine Learning and Data Engineering (ICMLDE 2026), UPES Dehradun}{Accepted \& Presented}
+\begin{itemize}
+\resumeItem{Paper ID: 857; forthcoming in \textit{Procedia Computer Science} (Elsevier).}
+\end{itemize}
+
+\resumePaper
+{A Drift-Aware Explainable Federated Learning Framework for Personalized ICU Sepsis Prediction}{Dec 2026}
+{5th Int. Conf. on Soft Computing \& Computer Communication Technology (CSCT 2026), NIT Sikkim}{Accepted \& Presented}
+\begin{itemize}
+\resumeItem{Paper ID: 1072 (FPDAF-v2); forthcoming in \textit{Springer SIST}.}
 \end{itemize}
 
 % ---------- ACHIEVEMENTS ----------
@@ -150,7 +170,7 @@ Results-driven Computer Science and Cybersecurity student with hands-on experien
 
 \item \small{Participated in SIH, HackToFuture, and other national-level hackathons}
 
-\item \small{Completed PG Diploma in Cybersecurity from the National Academy of Cyber Security}
+\item \small{Completed Post Diploma in Cybersecurity from the National Academy of Cyber Security}
 
 \end{itemize}
 

@@ -56,6 +56,7 @@
                     <a href="#experience" class="nav-link">Experience</a>
                     <a href="#expertise" class="nav-link">Expertise</a>
                     <a href="#projects" class="nav-link">Projects</a>
+                    <a href="#research" class="nav-link">Research</a>
                     <a href="#contact" class="nav-link">Contact</a>
                 </nav>
 
@@ -91,6 +92,7 @@
                 <a href="#experience">Experience</a>
                 <a href="#expertise">Expertise</a>
                 <a href="#projects">Projects</a>
+                <a href="#research">Research</a>
                 <a href="#contact">Contact</a>
             </nav>
         </div>
@@ -268,9 +270,9 @@
 
                     <div class="exp-highlight-card">
                         <div class="exp-card-number">03 // ANALYTICS</div>
-                        <h5 class="exp-card-title">Real-Time Team Performance Platform</h5>
+                        <h5 class="exp-card-title">ECM Analytics & Team Performance Platform</h5>
                         <p class="exp-card-desc">
-                            Designed and built an interactive team performance tracking application providing live visibility into project milestones, task completion throughput, and operational metrics.
+                            Developed and deployed <strong>ECM Analytics</strong>, an internal application providing Engineering Change Management analytics, reporting, and live visibility into project milestones and operational metrics.
                         </p>
                     </div>
 
@@ -641,6 +643,216 @@
                     </div>
                 </div>
 
+                <!-- Project 05: MindVex AI — Code Nexus -->
+                <div class="project-card">
+                    <div class="project-info">
+                        <div>
+                            <div class="project-top-meta">
+                                <span class="project-year-badge">(2026)</span>
+                                <span class="project-category-tag">Developer Tools • Code Intelligence • AST Analysis</span>
+                            </div>
+                            <h3 class="project-title">MindVex AI — Code Nexus</h3>
+                            <p class="project-description">
+                                AI-assisted code intelligence environment for analyzing software projects and visualizing internal architecture and dependencies. Combines AST-based static analysis (files, imports, DI, implementations, function calls), interactive React force-directed knowledge graphs, deterministic SVG layered architecture views (Controllers, Services, Repositories, Models, Utils), and extensible LLM / MCP integration with AST fallback.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tech-tag">React</span>
+                                <span class="tech-tag">TypeScript</span>
+                                <span class="tech-tag">AST Parsing</span>
+                                <span class="tech-tag">Force-Directed Graph</span>
+                                <span class="tech-tag">SVG Architecture</span>
+                                <span class="tech-tag">Groq / LLM APIs</span>
+                                <span class="tech-tag">MCP Client</span>
+                            </div>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://mindvex-editor.pages.dev/" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn-accent">
+                                <span>Live Demo</span>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                                    <polyline points="7 7 17 7 17 17"></polyline>
+                                </svg>
+                            </a>
+                            <button class="pill-btn" data-project="mindvex">
+                                <span>View Case Study</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Visual Mockup Container -->
+                    <div class="project-visual-container">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                            </div>
+                            <span class="terminal-title">unifiedParser.ts</span>
+                        </div>
+                        <div class="terminal-body">
+                            <div class="terminal-code-line"><span class="code-comment">// Offline AST Analysis &amp; AI Fallback Graph Pipeline</span></div>
+                            <div class="terminal-code-line"><span class="code-keyword">export function</span> <span class="code-func">buildCodeGraph</span>(repoAST) {</div>
+                            <div class="terminal-code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">const</span> layers = [<span class="code-str">'Controllers'</span>, <span class="code-str">'Services'</span>, <span class="code-str">'Repositories'</span>, <span class="code-str">'Models'</span>, <span class="code-str">'Utils'</span>];</div>
+                            <div class="terminal-code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">const</span> edges = extractRelations(repoAST, [<span class="code-str">'import'</span>, <span class="code-str">'di'</span>, <span class="code-str">'call'</span>]);</div>
+                            <div class="terminal-code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> { layers, edges, engine: <span class="code-accent">'FORCE_GRAPH_SVG'</span> };</div>
+                            <div class="terminal-code-line">}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 06: FPDAF -->
+                <div class="project-card">
+                    <div class="project-info">
+                        <div>
+                            <div class="project-top-meta">
+                                <span class="project-year-badge">(2026)</span>
+                                <span class="project-category-tag">Healthcare AI • Federated Learning • Final Year Project</span>
+                            </div>
+                            <h3 class="project-title">FPDAF — Privacy-Preserving Early Sepsis Forecasting</h3>
+                            <p class="project-description">
+                                Drift-aware, personalized federated learning framework trained on 24-hour sliding-window matrices across 40,327 PhysioNet 2019 ICU stays in a three-node non-IID simulation keeping raw patient data on-site. Combines a 2-layer LSTM with Query-Key Softmax temporal attention, FedAvg/FedProx (&mu; = 0.01), Ditto bi-level personalization (&lambda; = 0.1), and CUSUM drift detection (h = 3.0) with a frozen LSTM backbone and trainable personalized head.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">PyTorch</span>
+                                <span class="tech-tag">2-Layer LSTM</span>
+                                <span class="tech-tag">Temporal Attention</span>
+                                <span class="tech-tag">FedAvg / FedProx / Ditto</span>
+                                <span class="tech-tag">CUSUM Drift Detection</span>
+                                <span class="tech-tag">PhysioNet 2019</span>
+                            </div>
+                        </div>
+                        <div class="project-actions">
+                            <button class="pill-btn pill-btn-accent" data-project="fpdaf">
+                                <span>View Case Study</span>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                                    <polyline points="7 7 17 7 17 17"></polyline>
+                                </svg>
+                            </button>
+                            <a href="#research" class="pill-btn">
+                                <span>Conference Paper</span>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Visual Mockup Container -->
+                    <div class="project-visual-container">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                            </div>
+                            <span class="terminal-title">fpdaf_federated.py</span>
+                        </div>
+                        <div class="terminal-body">
+                            <div class="terminal-code-line"><span class="code-comment"># Three-Node Non-IID FL + Ditto + CUSUM (40,327 ICU Stays)</span></div>
+                            <div class="terminal-code-line"><span class="code-keyword">def</span> <span class="code-func">federated_round</span>(clients, mu=0.01, lam=0.1, h=3.0):</div>
+                            <div class="terminal-code-line">&nbsp;&nbsp;&nbsp;&nbsp;global_w = aggregate_fedprox(clients, mu=mu)</div>
+                            <div class="terminal-code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">for</span> c <span class="code-keyword">in</span> clients:</div>
+                            <div class="terminal-code-line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> cusum_drift(c.val_residuals) &gt; h:</div>
+                            <div class="terminal-code-line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c.adapt_head_ditto(global_w, lam=lam)</div>
+                            <div class="terminal-code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> { <span class="code-str">"raw_ehr_shared"</span>: <span class="code-accent">0</span>, <span class="code-str">"venue"</span>: <span class="code-str">"CSCT 2026"</span> }</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         RESEARCH & CONFERENCE PRESENTATIONS SECTION
+         ========================================================================== -->
+    <section class="section-wrapper projects-section" id="research">
+        <div class="container">
+            <span class="section-tag">// Research &amp; Conference Presentations</span>
+
+            <div class="projects-grid">
+
+                <!-- Paper 01: ICMLDE 2026 -->
+                <div class="project-card">
+                    <div class="project-info">
+                        <div>
+                            <div class="project-top-meta">
+                                <span class="project-year-badge">(Nov 2026)</span>
+                                <span class="project-category-tag">Accepted &amp; Presented • ICMLDE 2026 • UPES Dehradun</span>
+                            </div>
+                            <h3 class="project-title">C-XAI: Benchmarking Explanation Stability, Cross-Explainer Discordance, and Clinical Utility in Healthcare AI</h3>
+                            <p class="project-description">
+                                Presented at the 5th International Conference on Machine Learning and Data Engineering (ICMLDE 2026), School of Computer Science, UPES, Dehradun, India. Paper ID: 857; forthcoming in <em>Procedia Computer Science</em> (Elsevier).
+                            </p>
+                            <div class="project-tags">
+                                <span class="tech-tag">Accepted &amp; Presented</span>
+                                <span class="tech-tag">Paper ID: 857</span>
+                                <span class="tech-tag">ICMLDE 2026</span>
+                                <span class="tech-tag">Elsevier Procedia</span>
+                                <span class="tech-tag">Explainable AI</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Visual Mockup Container -->
+                    <div class="project-visual-container">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                            </div>
+                            <span class="terminal-title">icmlde_2026_paper_857.bib</span>
+                        </div>
+                        <div class="terminal-body">
+                            <div class="terminal-code-line"><span class="code-keyword">@inproceedings</span>{<span class="code-func">sakhi2026cxai</span>,</div>
+                            <div class="terminal-code-line">&nbsp;&nbsp;title     = {<span class="code-str">C-XAI: Healthcare AI Benchmark</span>},</div>
+                            <div class="terminal-code-line">&nbsp;&nbsp;booktitle = {<span class="code-str">ICMLDE 2026, UPES Dehradun</span>},</div>
+                            <div class="terminal-code-line">&nbsp;&nbsp;series    = {<span class="code-str">Procedia Computer Science</span>},</div>
+                            <div class="terminal-code-line">&nbsp;&nbsp;status    = {<span class="code-accent">Accepted &amp; Presented</span>}</div>
+                            <div class="terminal-code-line">}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paper 02: CSCT 2026 -->
+                <div class="project-card">
+                    <div class="project-info">
+                        <div>
+                            <div class="project-top-meta">
+                                <span class="project-year-badge">(Dec 2026)</span>
+                                <span class="project-category-tag">Accepted &amp; Presented • CSCT 2026 • NIT Sikkim</span>
+                            </div>
+                            <h3 class="project-title">A Drift-Aware Explainable Federated Learning Framework for Personalized ICU Sepsis Prediction</h3>
+                            <p class="project-description">
+                                Presented at the 5th International Conference on Soft Computing &amp; Computer Communication Technology (CSCT 2026), NIT Sikkim. Paper ID: 1072 (FPDAF-v2); forthcoming in <em>Springer SIST</em>.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tech-tag">Accepted &amp; Presented</span>
+                                <span class="tech-tag">Paper ID: 1072</span>
+                                <span class="tech-tag">CSCT 2026</span>
+                                <span class="tech-tag">Springer SIST</span>
+                                <span class="tech-tag">Federated Learning</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Visual Mockup Container -->
+                    <div class="project-visual-container">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                            </div>
+                            <span class="terminal-title">csct_2026_paper_1072.bib</span>
+                        </div>
+                        <div class="terminal-body">
+                            <div class="terminal-code-line"><span class="code-keyword">@inproceedings</span>{<span class="code-func">sakhi2026fpdaf</span>,</div>
+                            <div class="terminal-code-line">&nbsp;&nbsp;title     = {<span class="code-str">FPDAF-v2: ICU Sepsis Prediction</span>},</div>
+                            <div class="terminal-code-line">&nbsp;&nbsp;booktitle = {<span class="code-str">CSCT 2026, NIT Sikkim</span>},</div>
+                            <div class="terminal-code-line">&nbsp;&nbsp;series    = {<span class="code-str">Springer SIST</span>},</div>
+                            <div class="terminal-code-line">&nbsp;&nbsp;status    = {<span class="code-accent">Accepted &amp; Presented</span>}</div>
+                            <div class="terminal-code-line">}</div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
@@ -665,13 +877,13 @@
 
                     <div class="edu-item">
                         <h4 class="edu-degree">Post Diploma in Cybersecurity</h4>
-                        <p class="edu-institution">National Academy of Cyber Security, India</p>
+                        <p class="edu-institution">National Academy of Cyber Security</p>
                         <span class="edu-timeline">JUN 2023 — MAY 2024</span>
                     </div>
 
                     <div class="edu-item">
                         <h4 class="edu-degree">Diploma in Cybersecurity</h4>
-                        <p class="edu-institution">National Academy of Cyber Security, Coimbatore</p>
+                        <p class="edu-institution">National Academy of Cyber Security</p>
                         <span class="edu-timeline">SEP 2023 — FEB 2024</span>
                     </div>
                 </div>
@@ -703,7 +915,7 @@
                         </div>
                         <div class="accolade-item">
                             <span class="accolade-badge">CREDENTIAL</span>
-                            <p>Completed Post Graduate Diploma in Cybersecurity from National Academy of Cyber Security.</p>
+                            <p>Completed Post Diploma in Cybersecurity from National Academy of Cyber Security.</p>
                         </div>
                     </div>
                 </div>
