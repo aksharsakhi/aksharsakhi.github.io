@@ -1663,6 +1663,468 @@
     .tk.on{opacity:1}
   }
 
+  /* ================= iteration 7: top navigation, refined =================
+     Slimmer bar, true-centred links, active line on the hairline,
+     monogram wordmark, quiet Resume, uncluttered phone menu.
+     Nothing else on the page changes. */
+  html{scroll-padding-top:76px}
+  header{
+    background:rgba(10,10,11,.58);
+    border-bottom:1px solid transparent;
+    backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);
+    box-shadow:none;
+    transition:background .35s ease,border-color .35s ease;
+  }
+  body.scrolled header,body.menu-open header{
+    background:rgba(10,10,11,.9);
+    border-bottom-color:var(--line);
+    backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);
+    box-shadow:none;
+  }
+  .nav-progress{display:none}
+  .bar{
+    height:56px;width:min(1120px,100% - 4rem);gap:2rem;
+    display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;
+  }
+  body.scrolled .bar{height:56px}
+  main{padding-top:56px}
+  .hero-inner{min-height:calc(100svh - 56px)}
+
+  /* wordmark: hairline monogram + two-tone name, one ember point */
+  .file{display:inline-flex;align-items:center;gap:.65rem;justify-self:start;
+    text-decoration:none;border-radius:8px}
+  .file .monogram{width:28px;height:28px;flex:none;display:grid;place-items:center;
+    border:1px solid var(--line2);border-radius:8px;
+    font-size:.68rem;font-weight:700;letter-spacing:.04em;color:var(--ink);
+    transition:border-color .25s ease,background .25s ease}
+  .file:hover .monogram{border-color:rgba(232,93,31,.55);background:rgba(232,93,31,.06)}
+  .file .fname{font-size:.94rem;font-weight:600;letter-spacing:-.015em;line-height:1;color:var(--ink)}
+  .file .fname .surname{font-weight:500;color:var(--muted)}
+  .file .fname::after{width:5px;height:5px;margin-left:.4rem;vertical-align:2px;
+    transition:transform .25s ease}
+  .file:hover .fname::after{transform:scale(1.35)}
+  .file:focus-visible{outline:2px solid var(--ember-ink);outline-offset:4px}
+
+  /* links: full-height targets, underline lives on the bar's hairline */
+  nav.tools{position:relative;display:flex;align-items:stretch;gap:1.9rem;margin:0}
+  nav.tools a{display:inline-flex;align-items:center;padding:0;
+    font-size:.875rem;font-weight:500;letter-spacing:-.005em;line-height:1;color:var(--muted);
+    transition:color .22s ease}
+  nav.tools a::after{bottom:0;height:1.5px;border-radius:0;background:rgba(255,255,255,.32);
+    transition:transform .35s cubic-bezier(.22,1,.36,1)}
+  nav.tools a:hover{color:var(--ink)}
+  nav.tools a.active{color:var(--ink)}
+  nav.tools a:focus-visible{outline:none;color:var(--ink);
+    box-shadow:inset 0 -2px 0 var(--ember)}
+  .nav-indicator{bottom:0;height:1.5px;border-radius:0;background:var(--ember);opacity:0}
+
+  /* right cluster: Resume steps back to a quiet outline */
+  .nav-right{display:flex;align-items:center;gap:.5rem;justify-self:end}
+  header .bar .btn.solid.resume-cta{min-height:34px;padding:.45rem .95rem;border-radius:8px;
+    font-size:.85rem;font-weight:600;color:var(--ink);
+    background:transparent;border:1px solid var(--line2);box-shadow:none;
+    transition:border-color .22s ease,background .22s ease}
+  header .bar .btn.solid.resume-cta:hover{background:rgba(255,255,255,.045);
+    border-color:rgba(255,255,255,.34)}
+  header .resume-cta span{color:var(--ember-ink);font-size:.8em}
+  header .resume-cta:focus-visible,.menu-btn:focus-visible{
+    outline:2px solid var(--ember-ink);outline-offset:3px}
+
+  /* menu button: plain hit area, asymmetric lines that settle into an X */
+  .menu-btn{width:40px;height:40px;border:0;border-radius:8px;background:transparent;
+    align-items:flex-end;padding-right:11px;gap:6px;
+    transition:background .22s ease}
+  .menu-btn span{width:18px;height:1.5px;background:var(--ink);
+    transition:transform .32s cubic-bezier(.22,1,.36,1),width .32s cubic-bezier(.22,1,.36,1)}
+  .menu-btn span:last-child{width:12px}
+  .menu-btn:hover{border:0;background:rgba(255,255,255,.05)}
+  body.menu-open .menu-btn{background:rgba(255,255,255,.05)}
+  body.menu-open .menu-btn span:first-child{width:18px;transform:translateY(3.75px) rotate(45deg)}
+  body.menu-open .menu-btn span:last-child{width:18px;transform:translateY(-3.75px) rotate(-45deg)}
+
+  /* phone menu: plain sheet, hairline rows, ember only on the current index */
+  .menu-backdrop{background:rgba(5,5,6,.55);
+    backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+  .mobile-menu{top:56px;max-height:calc(100dvh - 56px);
+    padding:.35rem 1.25rem calc(1.25rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:rgba(12,12,13,.97);border-bottom:1px solid var(--line);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    box-shadow:0 28px 56px rgba(0,0,0,.42);
+    transform:translateY(-6px);
+    transition:opacity .28s ease,transform .28s cubic-bezier(.22,1,.36,1),visibility .28s}
+  body.scrolled .mobile-menu{top:56px}
+  .mm-link{grid-template-columns:2.1rem 1fr auto;gap:.75rem;
+    padding:.95rem 0;min-height:54px;border-bottom:1px solid var(--line)}
+  .mm-idx{font-family:"JetBrains Mono",monospace;font-size:.7rem;font-weight:500;
+    letter-spacing:.06em;color:var(--faint)}
+  .mm-name{font-size:1.02rem;font-weight:600;letter-spacing:-.01em;color:var(--muted);
+    transition:color .2s ease}
+  .mm-link:hover .mm-name,.mm-link.active .mm-name{color:var(--ink)}
+  .mm-link.active .mm-idx{color:var(--ember-ink)}
+  .mm-link.active .mm-arrow{color:var(--faint);transform:none}
+  .mm-link:focus-visible{outline:2px solid var(--ember-ink);outline-offset:-2px;border-radius:4px}
+  body.menu-open .mm-link{animation:mmFade .4s cubic-bezier(.22,1,.36,1) both}
+  body.menu-open .mm-link:nth-child(1){animation-delay:.02s}
+  body.menu-open .mm-link:nth-child(2){animation-delay:.05s}
+  body.menu-open .mm-link:nth-child(3){animation-delay:.08s}
+  body.menu-open .mm-link:nth-child(4){animation-delay:.11s}
+  body.menu-open .mm-link:nth-child(5){animation-delay:.14s}
+  body.menu-open .mm-link:nth-child(6){animation-delay:.17s}
+  body.menu-open .mm-link:nth-child(7){animation-delay:.2s}
+  body.menu-open .mm-link:nth-child(8){animation-delay:.23s}
+  body.menu-open .mm-foot{animation:mmFade .4s cubic-bezier(.22,1,.36,1) both;animation-delay:.26s}
+  .mm-foot{margin-top:1.1rem}
+  .mm-foot .btn{min-height:48px;border-radius:8px}
+
+  @media(max-width:1060px){
+    nav.tools{display:none}
+    .menu-btn{display:flex}
+    .bar{grid-template-columns:1fr auto}
+    .nav-right{margin-left:0}
+  }
+  @media(max-width:640px){
+    html{scroll-padding-top:68px}
+    .bar{height:52px;width:calc(100% - 2.5rem);gap:1rem}
+    body.scrolled .bar{height:52px}
+    main{padding-top:52px}
+    .hero-inner{min-height:calc(100svh - 52px)}
+    .mobile-menu{top:52px;max-height:calc(100dvh - 52px)}
+    body.scrolled .mobile-menu{top:52px}
+    header .resume-cta{display:none}
+    .file .fname{display:inline;font-size:.92rem}
+    .file .monogram{width:27px;height:27px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    header,.mobile-menu,.menu-btn span,.file .monogram,nav.tools a::after{transition:none}
+    body.menu-open .mm-link,body.menu-open .mm-foot{animation:none}
+  }
+
+  /* ================= iteration 8: floating pill nav =================
+     The bar detaches from the top edge and becomes a centred glass
+     pill. Same wordmark, links, Resume and menu — only the shell,
+     the active indicator and the phone sheet change shape. */
+  html{scroll-padding-top:94px}
+  header{
+    top:14px;left:0;right:0;
+    display:flex;justify-content:center;
+    padding-inline:1rem;
+    background:none;border:0;box-shadow:none;
+    backdrop-filter:none;-webkit-backdrop-filter:none;
+    pointer-events:none;
+  }
+  body.scrolled header,body.menu-open header{
+    background:none;border:0;box-shadow:none;
+    backdrop-filter:none;-webkit-backdrop-filter:none;
+  }
+  .bar{
+    pointer-events:auto;
+    width:min(920px,100%);height:54px;gap:1.5rem;
+    padding:6px 7px 6px 16px;
+    align-items:center;
+    border:1px solid rgba(255,255,255,.10);
+    border-radius:999px;
+    background:rgba(17,17,19,.68);
+    backdrop-filter:blur(18px) saturate(1.45);
+    -webkit-backdrop-filter:blur(18px) saturate(1.45);
+    box-shadow:0 18px 44px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.07);
+    transition:background .35s ease,border-color .35s ease,box-shadow .35s ease;
+    animation:pillIn .7s cubic-bezier(.22,1,.36,1) backwards;
+  }
+  @keyframes pillIn{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+  body.scrolled .bar,body.menu-open .bar{
+    height:54px;
+    background:rgba(15,15,17,.88);
+    border-color:rgba(255,255,255,.13);
+    box-shadow:0 22px 52px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  main{padding-top:82px}
+  .hero-inner{min-height:calc(100svh - 82px)}
+
+  /* wordmark inside the pill: circular monogram to match the shell */
+  .file{gap:.6rem;border-radius:999px}
+  .file .monogram{width:30px;height:30px;border-radius:50%;
+    border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.03)}
+  .file:hover .monogram{border-color:rgba(232,93,31,.6);background:rgba(232,93,31,.08)}
+
+  /* links: quiet segments; soft ember wash slides behind the active
+     one (the existing indicator) and a small ember dot marks it */
+  nav.tools{align-items:center;gap:.1rem}
+  .nav-indicator{top:50%;margin-top:-17px;bottom:auto;height:34px;
+    border-radius:999px;background:rgba(232,93,31,.14)}
+  nav.tools a{position:relative;padding:.56rem .92rem;border-radius:999px;
+    transition:color .22s ease,background .22s ease}
+  nav.tools a::after{left:50%;right:auto;bottom:4px;width:4px;height:4px;
+    border-radius:50%;background:var(--ember);
+    transform:translateX(-50%) scale(.4);opacity:0;
+    transition:opacity .25s ease,transform .3s cubic-bezier(.22,1,.36,1)}
+  nav.tools a:hover{color:var(--ink);background:rgba(255,255,255,.055)}
+  nav.tools a:hover::after{transform:translateX(-50%) scale(.4);opacity:0}
+  nav.tools a.active{color:var(--ink)}
+  nav.tools a.active::after{transform:translateX(-50%) scale(1);opacity:1}
+  nav.tools a:focus-visible{outline:2px solid var(--ember-ink);outline-offset:1px;box-shadow:none}
+
+  /* Resume: a smaller quiet pill nested in the big one */
+  header .bar .btn.solid.resume-cta{min-height:38px;padding:.5rem 1.05rem;
+    border-radius:999px;background:rgba(255,255,255,.035);
+    border-color:rgba(255,255,255,.16)}
+  header .bar .btn.solid.resume-cta:hover{background:rgba(255,255,255,.08);
+    border-color:rgba(255,255,255,.36)}
+
+  /* menu button: circular, centred lines */
+  .menu-btn{width:40px;height:40px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.035);
+    align-items:center;padding-right:0;gap:6px;
+    transition:background .22s ease,border-color .22s ease}
+  .menu-btn span{width:16px}
+  .menu-btn span:last-child{width:11px}
+  .menu-btn:hover{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.07)}
+  body.menu-open .menu-btn{background:rgba(255,255,255,.07);
+    border-color:rgba(255,255,255,.3)}
+  body.menu-open .menu-btn span:first-child{width:16px}
+  body.menu-open .menu-btn span:last-child{width:16px}
+
+  /* phone sheet: a detached rounded card in the pill's language */
+  .mobile-menu{
+    left:.75rem;right:.75rem;top:72px;
+    max-height:calc(100dvh - 88px);
+    padding:.45rem 1.15rem calc(1.15rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    border:1px solid rgba(255,255,255,.11);border-radius:24px;
+    background:rgba(15,15,17,.92);
+    backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);
+    box-shadow:0 30px 64px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07);
+    transform:translateY(-10px) scale(.99);transform-origin:top center;
+  }
+  body.scrolled .mobile-menu{top:72px}
+  .mm-link{padding:.92rem .1rem}
+  .mm-link:last-of-type{border-bottom:0}
+  .mm-foot .btn{border-radius:999px}
+
+  @media(max-width:1060px){
+    .bar{grid-template-columns:1fr auto}
+  }
+  @media(max-width:640px){
+    html{scroll-padding-top:78px}
+    header{top:10px;padding-inline:.75rem}
+    .bar{height:50px;width:100%;gap:.75rem;padding:5px 5px 5px 13px}
+    body.scrolled .bar,body.menu-open .bar{height:50px}
+    main{padding-top:70px}
+    .hero-inner{min-height:calc(100svh - 70px)}
+    .file .monogram{width:29px;height:29px}
+    .menu-btn{width:38px;height:38px}
+    .mobile-menu{top:68px;max-height:calc(100dvh - 84px)}
+    body.scrolled .mobile-menu{top:68px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .bar{animation:none;transition:none}
+    nav.tools a,nav.tools a::after,.menu-btn{transition:none}
+  }
+
+  /* ================= iteration 9: more transparent glass =================
+     Same floating pill and phone sheet, far less fill: a faint white
+     sheen over a whisper of dark tint, with much stronger blur and
+     saturation so whatever scrolls underneath shows through as frosted
+     colour and shape. The backdrop is dimmed slightly (brightness) and
+     the hairline + top highlight carry the definition, so the wordmark,
+     links and Resume stay crisp over the poster and over bright cards.
+     Scrolling deepens the tint only a touch — still glass. */
+  .bar{
+    background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.035) 46%,rgba(10,10,13,.22));
+    border-color:rgba(255,255,255,.20);
+    backdrop-filter:blur(28px) saturate(1.9) brightness(.88);
+    -webkit-backdrop-filter:blur(28px) saturate(1.9) brightness(.88);
+    box-shadow:0 18px 44px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.05);
+  }
+  body.scrolled .bar,body.menu-open .bar{
+    background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.025) 46%,rgba(10,10,13,.38));
+    border-color:rgba(255,255,255,.22);
+    backdrop-filter:blur(30px) saturate(1.9) brightness(.85);
+    -webkit-backdrop-filter:blur(30px) saturate(1.9) brightness(.85);
+    box-shadow:0 22px 52px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.15),inset 0 -1px 0 rgba(255,255,255,.05);
+  }
+
+  /* text safeguard: a shade brighter, with a soft shadow to lift it
+     off whatever bright content is frosted behind the glass */
+  .file{text-shadow:0 1px 10px rgba(0,0,0,.55)}
+  .file .fname .surname{color:#bdbdc6}
+  .file .monogram{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.07)}
+  nav.tools a{color:#c9c9d1;text-shadow:0 1px 10px rgba(0,0,0,.55)}
+  nav.tools a:hover{color:#fff;background:rgba(255,255,255,.09)}
+  nav.tools a.active{color:#fff}
+  .nav-indicator{background:rgba(232,93,31,.20)}
+
+  /* nested chips read as glass within glass */
+  header .bar .btn.solid.resume-cta{background:rgba(255,255,255,.07);
+    border-color:rgba(255,255,255,.24);text-shadow:0 1px 10px rgba(0,0,0,.5)}
+  header .bar .btn.solid.resume-cta:hover{background:rgba(255,255,255,.13);
+    border-color:rgba(255,255,255,.42)}
+  .menu-btn{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.07)}
+  .menu-btn:hover{border-color:rgba(255,255,255,.38);background:rgba(255,255,255,.12)}
+  body.menu-open .menu-btn{background:rgba(255,255,255,.12);
+    border-color:rgba(255,255,255,.38)}
+
+  /* phone sheet: same clear glass, a little more tint than the pill
+     since it covers a whole screen of reading */
+  .menu-backdrop{background:rgba(5,5,6,.32);
+    backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+  .mobile-menu{
+    background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03) 40%,rgba(10,10,13,.46));
+    border-color:rgba(255,255,255,.20);
+    backdrop-filter:blur(32px) saturate(1.9) brightness(.82);
+    -webkit-backdrop-filter:blur(32px) saturate(1.9) brightness(.82);
+    box-shadow:0 30px 64px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);
+  }
+  .mm-link{border-bottom-color:rgba(255,255,255,.12)}
+  .mm-idx{color:#9a9aa4}
+  .mm-name{color:#c9c9d1;text-shadow:0 1px 10px rgba(0,0,0,.55)}
+  .mm-link:hover .mm-name,.mm-link.active .mm-name{color:#fff}
+
+  /* no backdrop-filter support: fall back to the solid dark pill */
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .bar,body.scrolled .bar,body.menu-open .bar{background:rgba(15,15,17,.92)}
+    .mobile-menu{background:rgba(15,15,17,.96)}
+  }
+
+  /* ================= iteration 10: three detached pills =================
+     The single floating bar splits into three separate glass pieces —
+     wordmark (left), section links incl. Home (centre), Resume
+     (right) — same height, same frosted glass, clear air between
+     them. The sliding ember wash behind the active link is gone:
+     active is simply white text with the tiny ember dot beneath,
+     hover just brightens. Phone keeps a left logo pill and a right
+     menu pill, with the links (Home first) in the glass sheet. */
+  .bar,body.scrolled .bar,body.menu-open .bar{
+    display:flex;align-items:center;justify-content:center;gap:14px;
+    width:fit-content;max-width:100%;height:54px;padding:0;
+    background:none;border:0;box-shadow:none;
+    backdrop-filter:none;-webkit-backdrop-filter:none;
+    animation:none;
+  }
+  /* one glass recipe, worn by each detached piece */
+  .file,nav.tools,header .bar .btn.solid.resume-cta,.menu-btn{
+    height:54px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.20);
+    background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.035) 46%,rgba(10,10,13,.22));
+    backdrop-filter:blur(28px) saturate(1.9) brightness(.88);
+    -webkit-backdrop-filter:blur(28px) saturate(1.9) brightness(.88);
+    box-shadow:0 18px 44px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.05);
+    transition:background .35s ease,border-color .35s ease,box-shadow .35s ease;
+  }
+  body.scrolled .file,body.menu-open .file,
+  body.scrolled nav.tools,body.menu-open nav.tools,
+  body.scrolled header .bar .btn.solid.resume-cta,
+  body.menu-open header .bar .btn.solid.resume-cta,
+  body.scrolled .menu-btn,body.menu-open .menu-btn{
+    background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.025) 46%,rgba(10,10,13,.38));
+    border-color:rgba(255,255,255,.22);
+    backdrop-filter:blur(30px) saturate(1.9) brightness(.85);
+    -webkit-backdrop-filter:blur(30px) saturate(1.9) brightness(.85);
+    box-shadow:0 22px 52px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.15),inset 0 -1px 0 rgba(255,255,255,.05);
+  }
+  /* pieces settle in one after another */
+  .file{animation:pillIn .7s cubic-bezier(.22,1,.36,1) backwards}
+  nav.tools{animation:pillIn .7s cubic-bezier(.22,1,.36,1) .07s backwards}
+  .nav-right{animation:pillIn .7s cubic-bezier(.22,1,.36,1) .14s backwards}
+
+  /* left pill: monogram + wordmark */
+  .file{padding:0 20px 0 13px;gap:.65rem}
+  .file:focus-visible{outline-offset:3px}
+
+  /* centre pill: links only, no filled highlight anywhere */
+  nav.tools{align-items:center;gap:.05rem;padding:0 12px}
+  .nav-indicator{display:none}
+  nav.tools a{padding:.58rem .8rem;border-radius:999px;background:none;
+    color:#a9a9b3;font-weight:500}
+  nav.tools a:hover{color:#fff;background:none}
+  nav.tools a.active{color:#fff;background:none;font-weight:600}
+  nav.tools a::after{bottom:5px}
+  nav.tools a:hover::after{opacity:.45;transform:translateX(-50%) scale(.75)}
+  nav.tools a.active::after,nav.tools a.active:hover::after{
+    opacity:1;transform:translateX(-50%) scale(1)}
+  nav.tools a:focus-visible{outline:2px solid var(--ember-ink);outline-offset:-2px}
+
+  /* right pill: Resume alone, same glass and height as its neighbours */
+  .nav-right{gap:10px}
+  header .bar .btn.solid.resume-cta{min-height:54px;padding:0 22px;font-size:.9rem}
+  header .bar .btn.solid.resume-cta:hover{
+    background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06) 46%,rgba(10,10,13,.18));
+    border-color:rgba(255,255,255,.42)}
+  .menu-btn{width:54px}
+  .menu-btn:hover,body.menu-open .menu-btn{
+    background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06) 46%,rgba(10,10,13,.18));
+    border-color:rgba(255,255,255,.42)}
+
+  @media(max-width:1060px){
+    /* centre links move into the sheet; logo pill left, actions right */
+    .bar,body.scrolled .bar,body.menu-open .bar{
+      width:100%;justify-content:space-between}
+  }
+  @media(max-width:640px){
+    .bar,body.scrolled .bar,body.menu-open .bar{height:50px;gap:12px}
+    .file,nav.tools,header .bar .btn.solid.resume-cta,.menu-btn{height:50px}
+    .file{padding:0 16px 0 11px}
+    .menu-btn{width:54px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .file,nav.tools,.nav-right{animation:none}
+    .file,nav.tools,header .bar .btn.solid.resume-cta,.menu-btn{transition:none}
+  }
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .file,nav.tools,header .bar .btn.solid.resume-cta,.menu-btn,
+    body.scrolled .file,body.scrolled nav.tools,
+    body.scrolled header .bar .btn.solid.resume-cta,body.scrolled .menu-btn{
+      background:rgba(15,15,17,.92)}
+  }
+
+  /* ================= iteration 11: pill-shaped active highlight =================
+     No dot under the active link. The highlight itself takes the
+     nav pill's own shape: a fully rounded glass pill nested inside
+     the centre pill with even air on every side (6px), sliding
+     between links as the active section changes. Calm white glass
+     with only a whisper of ember at its base — not a filled block.
+     Hover gets the same pill shape at a much fainter tint, and the
+     phone sheet's active row wears the same rounded highlight. */
+  nav.tools{gap:2px;padding:0 6px}
+  .nav-indicator{
+    display:block;position:absolute;left:0;top:50%;bottom:auto;
+    height:42px;margin-top:-21px;width:64px;border-radius:999px;
+    pointer-events:none;opacity:0;transform-origin:left center;
+    background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.075) 55%,rgba(234,88,12,.10));
+    border:1px solid rgba(255,255,255,.26);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 22px rgba(0,0,0,.24);
+    transition:transform .55s cubic-bezier(.22,1,.36,1),
+      width .55s cubic-bezier(.22,1,.36,1),opacity .3s ease;
+  }
+  nav.tools a{
+    height:42px;padding:0 17px;border-radius:999px;
+    display:inline-flex;align-items:center;background:none;
+  }
+  nav.tools a::after{display:none}
+  nav.tools a:hover{color:#fff;background:rgba(255,255,255,.065)}
+  nav.tools a.active,nav.tools a.active:hover{
+    color:#fff;background:none;font-weight:600}
+  nav.tools a:focus-visible{outline:2px solid var(--ember-ink);outline-offset:-2px}
+
+  /* phone sheet: active row is the same rounded pill highlight */
+  .mobile-menu{padding:.55rem .55rem calc(.85rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .mm-link{
+    padding:.8rem 1.05rem;margin:2px 0;border-radius:999px;
+    border:1px solid transparent;
+    transition:background .25s ease,border-color .25s ease;
+  }
+  .mm-link:hover{background:rgba(255,255,255,.06)}
+  .mm-link.active{
+    background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.075) 55%,rgba(234,88,12,.10));
+    border-color:rgba(255,255,255,.26);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 22px rgba(0,0,0,.24);
+  }
+  .mm-link.active .mm-name{color:#fff}
+  .mm-link.active .mm-idx{color:var(--ember-ink)}
+  .mm-link:focus-visible{outline:2px solid var(--ember-ink);outline-offset:-2px;border-radius:999px}
+  .mm-foot{margin-inline:.55rem}
+  @media (prefers-reduced-motion: reduce){
+    .nav-indicator,.mm-link{transition:none}
+  }
+
 </style>
 <noscript><style>.tk{opacity:1!important}.block-hide{opacity:1!important;transform:none!important}.skel{display:none!important}</style></noscript>
 </head>
@@ -1681,9 +2143,10 @@
 
 <header id="siteHeader">
   <div class="bar">
-    <a class="file" href="#top" aria-label="Akshar Sakhi — back to top"><span class="fname">Akshar Sakhi</span></a>
+    <a class="file" href="#top" aria-label="Akshar Sakhi — back to top"><span class="monogram" aria-hidden="true">AS</span><span class="fname">Akshar <span class="surname">Sakhi</span></span></a>
     <nav class="tools" id="mainNav" aria-label="Sections">
       <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+      <a href="#top" data-nav="hero" class="active" aria-current="true">Home</a>
       <a href="#experience" data-nav="experience">Experience</a>
       <a href="#expertise" data-nav="expertise">Expertise</a>
       <a href="#work" data-nav="work">Work</a>
@@ -1700,7 +2163,6 @@
 
 <div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
 <nav class="mobile-menu" id="mobileMenu" aria-label="Sections" hidden>
-  <div class="mm-head"><span>Menu</span><span>Akshar Sakhi</span></div>
   <a class="mm-link" href="#top" data-nav="hero"><span class="mm-idx">01</span><span class="mm-name">Home</span><span class="mm-arrow" aria-hidden="true">→</span></a>
   <a class="mm-link" href="#intro" data-nav="intro"><span class="mm-idx">02</span><span class="mm-name">Intro</span><span class="mm-arrow" aria-hidden="true">→</span></a>
   <a class="mm-link" href="#experience" data-nav="experience"><span class="mm-idx">03</span><span class="mm-name">Experience</span><span class="mm-arrow" aria-hidden="true">→</span></a>
@@ -2977,8 +3439,8 @@
     if(!active || window.innerWidth <= 1060){ indicator.style.opacity = "0"; return; }
     if(!indicatorReady){
       indicator.style.transition = "none";
-      indicator.style.transform = "translateX(" + active.offsetLeft + "px) scaleX(" + active.offsetWidth + ")";
-      indicator.style.setProperty("--nc", active.style.getPropertyValue("--nc") || "#fbbf24");
+      indicator.style.width = active.offsetWidth + "px";
+      indicator.style.transform = "translateX(" + active.offsetLeft + "px)";
       indicator.style.opacity = "1";
       void indicator.offsetWidth;
       indicator.style.transition = "";
@@ -2986,15 +3448,16 @@
       return;
     }
     indicator.style.opacity = "1";
-    indicator.style.transform = "translateX(" + active.offsetLeft + "px) scaleX(" + active.offsetWidth + ")";
-    indicator.style.setProperty("--nc", active.style.getPropertyValue("--nc") || "#fbbf24");
+    indicator.style.width = active.offsetWidth + "px";
+    indicator.style.transform = "translateX(" + active.offsetLeft + "px)";
   }
+  moveIndicator();
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(moveIndicator);
 
   var navProgressBar = document.getElementById("navProgressBar");
   function onScrollNav(){
     var y = window.scrollY;
-    document.body.classList.toggle("scrolled", y > 36);
+    document.body.classList.toggle("scrolled", y > 12);
     if(navProgressBar){
       var max = document.documentElement.scrollHeight - window.innerHeight;
       navProgressBar.style.transform = "scaleX(" + (max > 0 ? clamp(y / max, 0, 1) : 0) + ")";
