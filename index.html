@@ -2125,6 +2125,52 @@
     .nav-indicator,.mm-link{transition:none}
   }
 
+  /* ================= iteration 12: slimmer pills =================
+     Same three detached glass pills, just a little slimmer:
+     54px -> 46px tall on desktop, 50px -> 44px on phone.
+     Monogram, wordmark, links and the nested pill highlight
+     scale down in proportion; horizontal padding stays
+     comfortable so nothing feels cramped. The highlight keeps
+     its even 6px of air inside the centre pill. Hero offset
+     follows the shorter nav so the poster keeps its clearance
+     without a new gap opening up. */
+  html{scroll-padding-top:86px}
+  header{top:12px}
+  .bar,body.scrolled .bar,body.menu-open .bar{height:46px;gap:12px}
+  .file,nav.tools,header .bar .btn.solid.resume-cta,.menu-btn{height:46px}
+  main{padding-top:74px}
+  .hero-inner{min-height:calc(100svh - 74px)}
+
+  /* left pill */
+  .file{padding:0 18px 0 11px;gap:.55rem}
+  .file .monogram{width:26px;height:26px;font-size:.62rem}
+  .file .fname{font-size:.9rem}
+
+  /* centre pill + nested highlight (6px air top and bottom) */
+  nav.tools{gap:2px;padding:0 5px}
+  .nav-indicator{height:34px;margin-top:-17px}
+  nav.tools a{height:34px;padding:0 15px;font-size:.85rem}
+
+  /* right pill + menu button */
+  header .bar .btn.solid.resume-cta{min-height:46px;padding:0 20px;font-size:.87rem}
+  .menu-btn{width:46px}
+
+  @media(max-width:640px){
+    html{scroll-padding-top:72px}
+    header{top:9px}
+    .bar,body.scrolled .bar,body.menu-open .bar{height:44px;gap:10px}
+    .file,nav.tools,header .bar .btn.solid.resume-cta,.menu-btn{height:44px}
+    .file{padding:0 15px 0 10px}
+    .file .monogram{width:25px;height:25px}
+    .file .fname{font-size:.88rem}
+    .menu-btn{width:46px}
+    main{padding-top:64px}
+    .hero-inner{min-height:calc(100svh - 64px)}
+    .mobile-menu,body.scrolled .mobile-menu{
+      top:62px;max-height:calc(100dvh - 78px)}
+    .mm-link{min-height:50px;padding:.7rem 1rem}
+  }
+
 </style>
 <noscript><style>.tk{opacity:1!important}.block-hide{opacity:1!important;transform:none!important}.skel{display:none!important}</style></noscript>
 </head>
