@@ -239,12 +239,12 @@ document.addEventListener("DOMContentLoaded", () => {
         },
         "tatamotors": {
             title: "Tata Motors ECM AI Assistants & Workflow Automation",
-            meta: "2026 • Enterprise AI • Astra, Rudra & Sara • Internal Operations",
+            meta: "2026 • Enterprise AI • ECM Analytics • Internal Operations",
             content: `
                 <h4>The Challenge</h4>
                 <p>Engineering Change Management (ECM) involves complex documentation, multi-department approvals, and manual tracking that created operational lag across teams.</p>
                 <h4>The Solution</h4>
-                <p>Engineered three specialized internal AI assistants: <strong>Astra</strong>, <strong>Rudra</strong>, and <strong>Sara</strong> to automate information retrieval, support engineers with rapid change order analysis, and boost cross-team productivity.</p>
+                <p>Engineered internal AI assistants to automate information retrieval, support engineers with rapid change order analysis, and boost cross-team productivity.</p>
                 <h4>Key Highlights</h4>
                 <ul>
                     <li>• Built team performance monitoring platform with live KPI visibility</li>
